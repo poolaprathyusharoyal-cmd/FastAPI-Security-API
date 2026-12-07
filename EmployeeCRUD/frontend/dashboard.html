@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Employee Directory | EmployeeCRUD</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script defer src="/static/assets/lucide.min.js"></script>
+  <script defer src="/static/script.js"></script>
+</head>
+<body data-page="dashboard" class="dashboard-loading">
+  <div class="workspace">
+    <aside class="sidebar">
+      <a class="brand" href="/dashboard.html" data-nav><span class="brand-mark"><i data-lucide="layers"></i></span>Employee<span>CRUD</span></a>
+      <div class="workspace-name"><span class="workspace-symbol">E</span><div>Team workspace<small>Employee management</small></div><i data-lucide="building-2"></i></div>
+      <span class="nav-label">WORKSPACE</span>
+      <a class="nav-item active" href="/dashboard.html" data-nav aria-current="page"><i data-lucide="users-round"></i>Employees<span id="nav-count">0</span></a>
+      <div class="sidebar-bottom"><span class="sidebar-tag"><span class="dot"></span> MySQL connected</span><div class="user-profile"><span class="avatar profile-avatar" id="profile-initial">U</span><div><strong id="profile-name">Account</strong><small>Team member</small></div><button id="logout" class="icon-button" title="Log out" aria-label="Log out"><i data-lucide="log-out"></i></button></div></div>
+    </aside>
+    <div class="workspace-main">
+      <header class="topbar"><div><span class="muted">Workspace</span><i data-lucide="chevron-right"></i><span>Employees</span></div><span class="workspace-badge"><span class="dot"></span> Team workspace</span></header>
+      <main class="dashboard-content">
+        <div class="page-heading"><div><span class="section-label" id="welcome">YOUR WORKSPACE</span><h1>Employee directory<span class="heading-dot">.</span></h1><p class="muted">A great team, all in one place.</p></div><button id="add-employee" class="button primary"><i data-lucide="plus"></i>Add employee</button></div>
+        <section class="metrics" aria-label="Employee statistics">
+          <div class="metric"><div><span>Total employees</span><strong id="total-count">0</strong><small>People in your directory</small></div><span class="metric-icon green"><i data-lucide="users-round"></i></span></div>
+          <div class="metric"><div><span>Designations</span><strong id="designation-count">0</strong><small>Unique roles across the team</small></div><span class="metric-icon yellow"><i data-lucide="briefcase-business"></i></span></div>
+          <div class="metric"><div><span>Average salary</span><strong id="average-salary">$0</strong><small>Across all employees</small></div><span class="metric-icon pink"><i data-lucide="wallet"></i></span></div>
+        </section>
+        <section class="directory-section" aria-labelledby="directory-title">
+          <div class="directory-heading"><div><h2 id="directory-title">All employees <span class="count-badge" id="table-count">0</span></h2><p class="muted">Your people. Their details.</p></div><div class="table-tools"><div class="search-field"><i data-lucide="search"></i><input id="search" type="search" placeholder="Search employees..." aria-label="Search employees"></div><button id="refresh" class="button secondary"><i data-lucide="refresh-cw"></i><span>Refresh</span></button></div></div>
+          <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+          <div class="table-scroll"><table><thead><tr><th scope="col">Employee</th><th scope="col">Designation</th><th scope="col">Age</th><th scope="col">Salary</th><th scope="col" class="actions-heading">Actions</th></tr></thead><tbody id="employee-rows"></tbody></table></div>
+          <div id="empty-state" class="empty-state" hidden><span class="empty-icon"><i data-lucide="users-round"></i></span><h3>No employees yet</h3><p class="muted">Your next great team starts with one person.</p><button id="empty-add" class="button secondary"><i data-lucide="plus"></i>Add employee</button></div>
+          <div class="table-footer"><span id="result-count" aria-live="polite">Loading employees...</span><span>Employee directory</span></div>
+        </section>
+        <footer class="dashboard-footer"><span>EmployeeCRUD &copy; 2026</span><span>Made for people, built for work.</span></footer>
+      </main>
+    </div>
+  </div>
+  <dialog id="employee-dialog" aria-labelledby="employee-dialog-title">
+    <div class="dialog-header"><div><span class="section-label">EMPLOYEE DIRECTORY</span><h2 id="employee-dialog-title">Add employee</h2></div><button type="button" class="icon-button" data-close title="Close" aria-label="Close"><i data-lucide="x"></i></button></div>
+    <form id="employee-form">
+      <div id="form-notice" class="notice" role="alert" hidden></div>
+      <label for="employee-name">Full name</label><input id="employee-name" name="name" required maxlength="100" placeholder="e.g. Alex Morgan">
+      <label for="employee-email">Email address</label><input id="employee-email" name="email" type="email" required maxlength="100" placeholder="alex@company.com">
+      <label for="employee-designation">Designation</label><input id="employee-designation" name="designation" required maxlength="100" placeholder="e.g. Product Designer">
+      <div class="form-grid"><div><label for="employee-age">Age</label><input id="employee-age" name="age" type="number" min="1" max="150" required placeholder="28"></div><div><label for="employee-salary">Salary ($)</label><input id="employee-salary" name="salary" type="number" min="0" step="0.01" required placeholder="65000"></div></div>
+      <div class="dialog-actions"><button type="button" class="button secondary" data-close>Cancel</button><button type="submit" class="button primary"><i data-lucide="check"></i><span id="employee-submit-label">Add employee</span></button></div>
+    </form>
+  </dialog>
+  <dialog id="delete-dialog" class="delete-dialog" aria-labelledby="delete-title">
+    <span class="delete-symbol"><i data-lucide="trash-2"></i></span><h2 id="delete-title">Delete employee?</h2><p class="muted" id="delete-description"></p><div id="delete-notice" class="notice" role="alert" hidden></div><div class="dialog-actions"><button class="button secondary" data-close>Cancel</button><button class="button danger" id="confirm-delete"><i data-lucide="trash-2"></i>Delete employee</button></div>
+  </dialog>
+</body>
+</html>

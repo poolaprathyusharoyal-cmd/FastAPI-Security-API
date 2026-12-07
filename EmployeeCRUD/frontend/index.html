@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login | EmployeeCRUD</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script defer src="/static/assets/lucide.min.js"></script>
+  <script defer src="/static/script.js"></script>
+</head>
+<body data-page="login">
+  <main class="auth-layout">
+    <aside class="auth-visual">
+      <a class="brand brand-light" href="/index.html" data-nav><span class="brand-mark"><i data-lucide="layers"></i></span>Employee<span>CRUD</span></a>
+      <div class="visual-caption"><span class="eyebrow">A SPACE FOR YOUR TEAM</span><h1>The people behind<br>the progress.</h1><p>Good work starts with great people.</p></div>
+      <span class="visual-footer">People first. Always.</span>
+    </aside>
+    <section class="auth-panel">
+      <div class="auth-top"><span class="small-brand">EmployeeCRUD</span><span class="connection-label"><span class="dot"></span> Team workspace</span></div>
+      <div class="auth-content">
+        <span class="section-label">WELCOME BACK</span>
+        <h2>Make yourself at work.</h2>
+        <p class="muted auth-subtitle">Sign in to your EmployeeCRUD account.</p>
+        <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+        <form id="login-form">
+          <label for="username">Username</label>
+          <input id="username" name="username" autocomplete="username" placeholder="Enter your username" required maxlength="50">
+          <div class="label-row"><label for="password">Password</label></div>
+          <div class="password-field"><input id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required maxlength="100"><button class="password-toggle icon-button" type="button" aria-label="Show password" title="Show password"><i data-lucide="eye"></i></button></div>
+          <button type="submit" class="button primary auth-submit"><span>Sign in</span><i data-lucide="arrow-right"></i></button>
+        </form>
+        <p class="auth-switch">New to the team? <a href="/register.html" data-nav>Create an account <span aria-hidden="true">↗</span></a></p>
+      </div>
+      <footer class="auth-footer"><span>EmployeeCRUD &copy; 2026</span><span><i data-lucide="lock-keyhole"></i> Private workspace</span></footer>
+    </section>
+  </main>
+</body>
+</html>

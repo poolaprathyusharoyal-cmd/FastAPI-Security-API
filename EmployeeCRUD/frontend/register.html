@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Register | EmployeeCRUD</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script defer src="/static/assets/lucide.min.js"></script>
+  <script defer src="/static/script.js"></script>
+</head>
+<body data-page="register">
+  <main class="auth-layout">
+    <aside class="auth-visual">
+      <a class="brand brand-light" href="/index.html" data-nav><span class="brand-mark"><i data-lucide="layers"></i></span>Employee<span>CRUD</span></a>
+      <div class="visual-caption"><span class="eyebrow">A SPACE FOR YOUR TEAM</span><h1>The people behind<br>the progress.</h1><p>Good work starts with great people.</p></div>
+      <span class="visual-footer">People first. Always.</span>
+    </aside>
+    <section class="auth-panel">
+      <div class="auth-top"><span class="small-brand">EmployeeCRUD</span><span class="connection-label"><span class="dot"></span> Team workspace</span></div>
+      <div class="auth-content registration-content">
+        <span class="section-label">LET'S GET STARTED</span>
+        <h2>A place on the team.</h2>
+        <p class="muted auth-subtitle">Create your EmployeeCRUD account.</p>
+        <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+        <form id="register-form">
+          <label for="full-name">Full name</label>
+          <input id="full-name" name="full_name" autocomplete="name" placeholder="e.g. Alex Morgan" required maxlength="100">
+          <label for="username">Username</label>
+          <input id="username" name="username" autocomplete="username" placeholder="e.g. alex.morgan" required maxlength="50" pattern="[A-Za-z0-9_.\-]+" title="Use letters, numbers, dots, underscores or hyphens.">
+          <label for="password">Password</label>
+          <div class="password-field"><input id="password" name="password" type="password" autocomplete="new-password" placeholder="Create a password" required maxlength="100"><button class="password-toggle icon-button" type="button" aria-label="Show password" title="Show password"><i data-lucide="eye"></i></button></div>
+          <label for="confirm-password">Confirm password</label>
+          <div class="password-field"><input id="confirm-password" name="confirm_password" type="password" autocomplete="new-password" placeholder="Enter your password again" required maxlength="100"><button class="password-toggle icon-button" type="button" aria-label="Show password" title="Show password"><i data-lucide="eye"></i></button></div>
+          <button type="submit" class="button primary auth-submit"><span>Register</span><i data-lucide="arrow-right"></i></button>
+        </form>
+        <p class="auth-switch">Already have an account? <a href="/index.html" data-nav>Sign in <span aria-hidden="true">↗</span></a></p>
+      </div>
+      <footer class="auth-footer"><span>EmployeeCRUD &copy; 2026</span><span><i data-lucide="lock-keyhole"></i> Private workspace</span></footer>
+    </section>
+  </main>
+</body>
+</html>
